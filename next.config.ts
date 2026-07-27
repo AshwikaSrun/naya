@@ -29,6 +29,14 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+
+  async redirects() {
+    return [
+      // /shop was the old name for the browse grid; keep old and shared links working.
+      { source: '/shop', destination: '/finds', permanent: true },
+      { source: '/shop/:path*', destination: '/finds', permanent: true },
+    ];
+  },
 };
 
 export default nextConfig;
